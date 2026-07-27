@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RotinaC — Disparos HTTP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <p class="brand">RotinaC</p>
+        <h1>Gerenciador de Disparos</h1>
+        <p class="subtitle">Agende rotinas HTTP com linguagem simples — horário de Brasília</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Nova rotina</h2>
+        <form id="job-form">
+          <label>
+            Nome
+            <input id="name" name="name" required maxlength="200" placeholder="Cobrança semanal" />
+          </label>
+
+          <label>
+            URL de destino
+            <input id="endpointUrl" name="endpointUrl" type="url" required placeholder="https://api.exemplo.com/hook" />
+          </label>
+
+          <div class="row">
+            <label>
+              Método
+              <select id="httpMethod" name="httpMethod">
+                <option>GET</option>
+                <option>POST</option>
+                <option>PUT</option>
+                <option>PATCH</option>
+                <option>DELETE</option>
+                <option>HEAD</option>
+              </select>
+            </label>
+
+            <label>
+              Auth
+              <select id="authType" name="authType">
+                <option value="0">None</option>
+                <option value="1">Basic</option>
+                <option value="2">Bearer</option>
+              </select>
+            </label>
+          </div>
+
+          <label id="credentials-wrap" class="hidden">
+            Credenciais
+            <input id="authCredentials" name="authCredentials" type="password" autocomplete="off"
+              placeholder="token ou usuario:senha" />
+          </label>
+
+          <fieldset class="schedule">
+            <legend>Quando disparar?</legend>
+            <p class="hint">Horários em Brasília (America/Sao_Paulo)</p>
+
+            <label>
+              Frequência
+              <select id="scheduleType" name="scheduleType">
+                <option value="weekly">Toda semana (ex.: toda segunda)</option>
+                <option value="everyDays">A cada X dias (ex.: a cada 15 dias)</option>
+                <option value="daily">Todo dia</option>
+                <option value="once">Uma vez</option>
+              </select>
+            </label>
+
+            <div id="weekly-fields" class="schedule-fields">
+              <label>
+                Dia da semana
+                <select id="scheduleDayOfWeek">
+                  <option value="1">Segunda-feira</option>
+                  <option value="2">Terça-feira</option>
+                  <option value="3">Quarta-feira</option>
+                  <option value="4">Quinta-feira</option>
+                  <option value="5">Sexta-feira</option>
+                  <option value="6">Sábado</option>
+                  <option value="7">Domingo</option>
+                </select>
+              </label>
+            </div>
+
+            <div id="interval-fields" class="schedule-fields hidden">
+              <label>
+                A cada quantos dias?
+                <input id="scheduleIntervalDays" type="number" min="1" max="365" value="15" />
+              </label>
+              <label>
+                A partir de
+                <input id="scheduleStartDate" type="date" />
+              </label>
+            </div>
+
+            <div id="once-fields" class="schedule-fields hidden">
+              <label>
+                Data
+                <input id="onceDate" type="date" />
+              </label>
+            </div>
+
+            <label>
+              Horário
+              <input id="scheduleTime" type="time" value="09:00" required />
+            </label>
+
+            <p id="schedule-preview" class="schedule-preview">Toda segunda-feira às 09:00 (Brasília)</p>
+          </fieldset>
+
+          <button type="submit" class="btn primary">Adicionar rotina</button>
+          <p id="form-message" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel wide" aria-labelledby="list-title">
+        <div class="panel-head">
+          <h2 id="list-title">Rotinas</h2>
+          <button type="button" id="refresh-btn" class="btn ghost">Atualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Método</th>
+                <th>Endpoint</th>
+                <th>Agenda</th>
+                <th>Status</th>
+                <th>Próxima execução</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-body">
+              <tr><td colspan="7" class="empty">Carregando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="logs-panel" class="logs hidden">
+          <div class="panel-head">
+            <h3 id="logs-title">Logs</h3>
+            <button type="button" id="close-logs" class="btn ghost">Fechar</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Início</th>
+                  <th>Fim</th>
+                  <th>Status</th>
+                  <th>OK</th>
+                  <th>Erro / Preview</th>
+                </tr>
+              </thead>
+              <tbody id="logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
